@@ -22,19 +22,19 @@ Trang web bản đồ độ sâu Biển Đông và đất liền Việt Nam cho 
 
 ## Cập nhật
 
-Khi sửa `index.html`, `app5.js` hoặc `app5.css`, chỉ cần tải file mới đè lên. Khi thay dữ liệu, đổi số phiên bản `b5-` trong tên file, trong `app5.js` (`BAN`) và trong `sw.js`, để máy người xem không dùng lại file cũ.
+Khi sửa `index.html`, `app6.js` hoặc `app6.css`, chỉ cần tải file mới đè lên. Khi thay dữ liệu, đổi số phiên bản `b6-` trong tên file, trong `app6.js` (`BAN`) và trong `sw.js`, để máy người xem không dùng lại file cũ.
 
 ## Các file
 
 | File | Nội dung |
 |---|---|
-| `index.html`, `app5.js`, `app5.css` | Trang web |
+| `index.html`, `app6.js`, `app6.css` | Trang web |
 | `sw.js`, `manifest.webmanifest`, `icon-*.png` | Chạy như ứng dụng, dùng khi mất sóng |
-| `b5-t*.bin` | Mảnh bản đồ (đường đẳng sâu, ranh giới, tên) |
-| `b5-v*.bin` | Lưới độ sâu mịn ven bờ |
+| `b6-t*.bin` | Mảnh bản đồ (đường đẳng sâu, ranh giới, tên) |
+| `b6-v*.bin` | Lưới độ sâu mịn ven bờ |
 | `n*.bin` | Đường, sông hồ, đường sắt, sân bay, cảng, tên đảo nhỏ |
-| `b5-m*.bin` | Lưới độ sâu và độ cao |
-| `b5-nen.webp`, `places2.json` | Nền đáy biển, danh sách địa danh |
+| `b6-m*.bin` | Lưới độ sâu và độ cao |
+| `b6-nen.webp`, `places2.json` | Nền đáy biển, danh sách địa danh |
 
 ## Nguồn và giấy phép
 
