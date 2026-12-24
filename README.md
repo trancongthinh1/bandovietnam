@@ -16,25 +16,25 @@ Trang web bản đồ độ sâu Biển Đông và đất liền Việt Nam cho 
 
 1. Mở địa chỉ trên bằng Safari, bấm Chia sẻ, chọn **Thêm vào MH chính**.
 2. Mở từ biểu tượng mới. Bấm nút mũi tên và cho phép vị trí.
-3. Trước khi ra biển: bấm nút Lớp, chọn **Tải bản đồ về máy** (khoảng 105 MB).
+3. Trước khi ra biển: bấm nút Lớp, chọn **Tải bản đồ về máy** (khoảng 120 MB).
 
 Điểm khảo sát chỉ lưu trên máy của người dùng, không gửi lên GitHub hay nơi nào khác. Xuất CSV thường xuyên để giữ bản sao.
 
 ## Cập nhật
 
-Khi sửa `index.html`, `app.js` hoặc `app.css`, chỉ cần tải file mới đè lên. Khi thay file `.bin`, đổi `bien-dl-2` trong cả `sw.js` và `app.js` thành tên khác (ví dụ `bien-dl-3`) để điện thoại tải lại.
+Khi sửa `index.html`, `app5.js` hoặc `app5.css`, chỉ cần tải file mới đè lên. Khi thay dữ liệu, đổi số phiên bản `b5-` trong tên file, trong `app5.js` (`BAN`) và trong `sw.js`, để máy người xem không dùng lại file cũ.
 
 ## Các file
 
 | File | Nội dung |
 |---|---|
-| `index.html`, `app.js`, `app.css` | Trang web |
+| `index.html`, `app5.js`, `app5.css` | Trang web |
 | `sw.js`, `manifest.webmanifest`, `icon-*.png` | Chạy như ứng dụng, dùng khi mất sóng |
-| `t*.bin` | Mảnh bản đồ (đường đẳng sâu, ranh giới, tên) |
-| `v*.bin` | Lưới độ sâu mịn ven bờ |
+| `b5-t*.bin` | Mảnh bản đồ (đường đẳng sâu, ranh giới, tên) |
+| `b5-v*.bin` | Lưới độ sâu mịn ven bờ |
 | `n*.bin` | Đường, sông hồ, đường sắt, sân bay, cảng, tên đảo nhỏ |
-| `s*.bin` | Lưới độ sâu và độ cao |
-| `nen.webp`, `places2.json` | Nền đáy biển, danh sách địa danh |
+| `b5-m*.bin` | Lưới độ sâu và độ cao |
+| `b5-nen.webp`, `places2.json` | Nền đáy biển, danh sách địa danh |
 
 ## Nguồn và giấy phép
 
