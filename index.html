@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Bản đồ biển Việt Nam</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b3e70">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Biển VN">
+<link rel="stylesheet" href="maplibre-gl.css"><link rel="stylesheet" href="app.css">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"></head><body>
+<div id="map" aria-label="Bản đồ"></div>
+<p id="cho">Đang mở bản đồ… <b id="chopt"></b></p>
+<svg id="tam" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="13"/><path d="M32 4v20M32 40v20M4 32h20M40 32h20"/><circle cx="32" cy="32" r="1.6" class="d"/></svg>
+
+<form id="tim" role="search"><label for="q" class="an">Tìm địa danh hoặc tọa độ</label>
+<input id="q" type="search" placeholder="Tìm đảo, xã, hoặc dán tọa độ" autocomplete="off" enterkeyhint="search"><ul id="kq" hidden></ul></form>
+
+<div id="nut">
+<button id="blop" aria-label="Lớp bản đồ"><svg viewBox="0 0 24 24"><path d="M12 3 2.5 8.5 12 14l9.500-5.500zM4 12.500l8 4.700 8-4.700M4 16.500l8 4.700 8-4.700"/></svg></button>
+<button id="bgps" aria-label="Vị trí của tôi"><svg viewBox="0 0 24 24"><path d="M21 3 3 10.500l7.500 3L13.500 21z"/></svg></button>
+<button id="bto" aria-label="Phóng to"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+<button id="bnho" aria-label="Thu nhỏ"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+</div>
+
+<section id="bang" aria-live="off">
+<div class="so"><strong id="sau">…</strong><span id="nguon"></span></div>
+<p id="noi"></p>
+<button id="td" aria-label="Đổi kiểu tọa độ"></button><p id="cach" hidden></p>
+<div class="hai"><button id="bluu" class="chinh">Lưu điểm này</button><button id="bds">Điểm đã lưu <b id="dem">0</b></button></div>
+</section>
+
+<dialog id="dluu" aria-labelledby="tluu"><form method="dialog" id="fluu">
+<header><h2 id="tluu">Lưu điểm</h2><button type="button" class="dong" aria-label="Đóng">Đóng</button></header>
+<label for="ften">Tên điểm</label><input id="ften" required maxlength="80" autocomplete="off">
+<fieldset><legend>Loại</legend><div id="floai"></div></fieldset>
+<div class="cot"><div><label for="fvi">Vĩ độ (°B)</label><input id="fvi" inputmode="decimal" required></div><div><label for="fkinh">Kinh độ (°Đ)</label><input id="fkinh" inputmode="decimal" required></div></div>
+<label for="fdo">Độ sâu bạn đo được (m), nếu có</label><input id="fdo" inputmode="decimal" autocomplete="off">
+<p class="nho" id="fbd"></p>
+<label for="fghi">Ghi chú</label><textarea id="fghi" rows="3" maxlength="2000"></textarea>
+<p class="loi" id="floi" role="alert"></p>
+<div class="hai"><button class="chinh" type="submit">Lưu</button><button type="button" id="bxoa" hidden>Xóa điểm</button></div>
+</form></dialog>
+
+<dialog id="dds" aria-labelledby="tds"><header><h2 id="tds">Điểm đã lưu</h2><button type="button" class="dong">Đóng</button></header>
+<p class="nho" id="tt"></p><ul id="ds"></ul>
+<div id="xuat"><button id="xcsv">Xuất CSV (Excel)</button><button id="xmi">Xuất MapInfo</button><button id="xgj">Xuất GeoJSON</button><button id="nhap">Nhập từ CSV</button><input id="ftep" type="file" accept=".csv,text/csv" hidden></div></dialog>
+
+<dialog id="dlop" aria-labelledby="tlop"><header><h2 id="tlop">Lớp bản đồ</h2><button type="button" class="dong">Đóng</button></header>
+<div id="lop"></div>
+<div id="ngoai" hidden><h3>Dùng khi mất sóng</h3><p class="nho">Tải toàn bộ bản đồ về máy, khoảng 80 MB. Nên dùng Wi-Fi và thêm trang này vào Màn hình chính trước.</p><button id="btai">Tải bản đồ về máy</button><progress id="ptai" max="1" value="0" hidden></progress><p class="nho" id="otai"></p></div>
+<h3>Về số liệu</h3><p class="nho">Độ sâu dựng từ GEBCO_2026, ô khoảng 450 m. Phần lớn suy từ vệ tinh, chỗ nào đo thật có ghi ngay cạnh con số. Độ sâu sát bờ và quanh đảo là ước tính. <b>Không dùng để đi biển.</b></p>
+<p class="nho">Nguồn: GEBCO Compilation Group (2026); HHU24SWDSCS, CC BY 4.0; đường bờ © OpenStreetMap contributors, ODbL; đảo và rạn từ ảnh Copernicus Sentinel-2 (2026, đã chỉnh sửa); ranh tỉnh, xã đến 20/9/2026 từ vietnamese-provinces-database của Thang Le Quoc, MIT; sông theo bản đồ nền riêng. Bản đồ chạy bằng MapLibre.</p></dialog>
+
+<dialog id="dgps" aria-labelledby="tgps"><header><h2 id="tgps">Vị trí của bạn</h2><button type="button" class="dong">Đóng</button></header>
+<p id="ogps"></p><form id="fgps"><label for="ptd">Dán tọa độ</label><input id="ptd" placeholder="12°14′20″ B 109°11′48″ Đ" autocomplete="off"><p class="loi" id="lgps" role="alert"></p><button class="chinh">Đến vị trí này</button></form></dialog>
+<div id="bao" role="status" hidden><span></span><button hidden>Hoàn tác</button></div>
+<script src="maplibre-gl.js"></script><script src="app.js"></script></body></html>
